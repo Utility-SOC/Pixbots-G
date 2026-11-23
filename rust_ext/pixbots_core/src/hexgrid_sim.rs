@@ -725,7 +725,31 @@ pub fn simulate(
     anchors: &[(i64, i64)],
     grid: &HashMap<(i64, i64), usize>,
     valid: &HashMap<(i64, i64), bool>,
+    active: Vec<Packet>,
+) -> SimResult {
+    simulate_traced(descs, states, anchors, grid, valid, active, None)
+}
+
+/// One live packet at the start of a step (added for Pixbots-3D's garage step/scrub view; Godot never asks for it).
+#[derive(Clone, Debug)]
+pub struct TracePacket {
+    pub q: i64,
+    pub r: i64,
+    pub dir: i64,
+    pub magnitude: f64,
+    pub dominant: i64,
+}
+
+/// `simulate`, optionally recording every packet alive at the start of each step into `trace` (one entry per step). With `None` it is exactly
+/// `simulate`: the trace is only read, never fed back into the run, so the result is identical either way.
+pub fn simulate_traced(
+    descs: &[TileDesc],
+    states: &mut [TileState],
+    anchors: &[(i64, i64)],
+    grid: &HashMap<(i64, i64), usize>,
+    valid: &HashMap<(i64, i64), bool>,
     mut active: Vec<Packet>,
+    mut trace: Option<&mut Vec<Vec<TracePacket>>>,
 ) -> SimResult {
         let mut outs = SimOutputs {
             captures: Vec::new(),
@@ -749,6 +773,9 @@ pub fn simulate(
         let mut steps = 0i64;
         while !active.is_empty() && steps < STEP_CAP {
             steps += 1;
+            if let Some(t) = trace.as_deref_mut() {
+                t.push(active.iter().filter(|p| p.active).map(|p| TracePacket { q: p.q, r: p.r, dir: p.dir, magnitude: p.magnitude, dominant: p.dominant_synergy() }).collect());
+            }
 
             let mut next: Vec<Packet> = Vec::new();
 

@@ -51,7 +51,9 @@ use std::collections::HashMap;
 //                     Thruster - mech.thruster_accel_bonus, no packet
 //                     merge needed, just the "was fed" event)
 
-pub const SYN_COUNT: usize = 10;
+// 10 = NUCLEAR (added for Pixbots-3D: fire+explosion fused; Godot side only names it)
+pub const SYN_COUNT: usize = 11;
+pub const SYN_NUCLEAR: usize = 10;
 pub const MAX_MAGNITUDE: f64 = 600000.0;
 pub const NORMAL_MAGNITUDE_CAP: f64 = 150000.0;
 pub const MYTHIC_RARITY: i64 = 4;

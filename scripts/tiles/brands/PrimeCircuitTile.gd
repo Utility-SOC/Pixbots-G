@@ -35,10 +35,10 @@ func reset_simulation_state() -> void:
 # RAW is part of the cycle (the inert/default state), same convention as
 # InfuserTile.cycle_synergy/cycle_synergy_backward.
 func cycle_synergy():
-	secondary_synergy = (secondary_synergy + 1) % EnergyPacket.SynergyType.size()
+	secondary_synergy = (secondary_synergy + 1) % EnergyPacket.CLASSIC_COUNT
 
 func cycle_synergy_backward():
-	secondary_synergy = (secondary_synergy + EnergyPacket.SynergyType.size() - 1) % EnergyPacket.SynergyType.size()
+	secondary_synergy = (secondary_synergy + EnergyPacket.CLASSIC_COUNT - 1) % EnergyPacket.CLASSIC_COUNT
 
 func process_energy(packet: EnergyPacket, entry_direction: int, grid: Node = null, entry_coord: HexCoord = null) -> Array[EnergyPacket]:
 	# 1. Amplifier stage

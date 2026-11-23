@@ -170,12 +170,12 @@ func _mutate_profile(parent: SolverProfile) -> SolverProfile:
 	mutant.pierce_priority = clamp(parent.pierce_priority + SimRng.stream("ai").randf_range(-0.35, 0.35), 0.0, 1.0)
 	mutant.amplify_priority = clamp(parent.amplify_priority + SimRng.stream("ai").randf_range(-0.35, 0.35), 0.1, 2.0)
 	if SimRng.stream("ai").randf() < 0.35:
-		mutant.favored_synergy = SimRng.stream("ai").randi() % EnergyPacket.SynergyType.size()
+		mutant.favored_synergy = SimRng.stream("ai").randi() % EnergyPacket.CLASSIC_COUNT
 	mutant.secondary_synergy = parent.secondary_synergy
 	mutant.secondary_mix = parent.secondary_mix
 	mutant.engage_scale = parent.engage_scale
 	if SimRng.stream("ai").randf() < 0.3:
-		mutant.secondary_synergy = SimRng.stream("ai").randi() % EnergyPacket.SynergyType.size() if SimRng.stream("ai").randf() < 0.8 else -1
+		mutant.secondary_synergy = SimRng.stream("ai").randi() % EnergyPacket.CLASSIC_COUNT if SimRng.stream("ai").randf() < 0.8 else -1
 	if SimRng.stream("ai").randf() < 0.5:
 		mutant.secondary_mix = clamp(mutant.secondary_mix + SimRng.stream("ai").randf_range(-0.2, 0.3), 0.0, 0.6)
 	if SimRng.stream("ai").randf() < 0.5:

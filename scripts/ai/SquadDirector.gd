@@ -1212,10 +1212,10 @@ func _spawn_bot_for_role(role: String, has_shields: bool = false, p_rarity: int 
 		# experimental profiles exist) are a monoculture of the reactive
 		# baseline - every bot firing the same projectile type.
 		if SimRng.stream("ai").randf() < 0.35:
-			var jittered = SolverProfile.new(bot.spawn_profile.profile_name + "*", SimRng.stream("ai").randi() % EnergyPacket.SynergyType.size())
+			var jittered = SolverProfile.new(bot.spawn_profile.profile_name + "*", SimRng.stream("ai").randi() % EnergyPacket.CLASSIC_COUNT)
 			jittered.role = role
 			bot.spawn_profile.copy_genes_to(jittered)
-			jittered.favored_synergy = SimRng.stream("ai").randi() % EnergyPacket.SynergyType.size()
+			jittered.favored_synergy = SimRng.stream("ai").randi() % EnergyPacket.CLASSIC_COUNT
 			bot.spawn_profile = jittered
 	if role == "diver":
 		bot.is_amphibious = true

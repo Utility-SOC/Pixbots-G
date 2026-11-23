@@ -1870,7 +1870,7 @@ func _on_nemesis_died(boss):
 	if director and "player_element_usage" in director:
 		var least_ratio = INF
 		var total = max(1.0, float(director.total_damage_taken))
-		for id in range(EnergyPacket.SynergyType.RAW + 1, EnergyPacket.SynergyType.size()):
+		for id in range(EnergyPacket.SynergyType.RAW + 1, EnergyPacket.SynergyType.NUCLEAR):
 			var elem_name = EnergyPacket.element_name(id)
 			var used = float(director.player_element_usage.get(elem_name, 0.0)) / total
 			if used < least_ratio:

@@ -31,7 +31,7 @@ func _init(forced_synergy: int = -1):
 	else:
 		jam_mode = JamMode.VISION if SimRng.stream("tile").randf() < 0.5 else JamMode.SYNERGY
 		# Skip RAW (index 0) as a jam target - jamming "no element" is a no-op.
-		target_synergy = 1 + (SimRng.stream("tile").randi() % (EnergyPacket.SynergyType.size() - 1))
+		target_synergy = 1 + (SimRng.stream("tile").randi() % (EnergyPacket.CLASSIC_COUNT - 1))
 
 var stored_energy: float = 0.0
 
@@ -47,7 +47,7 @@ func cycle_jam_mode():
 func cycle_target_synergy():
 	# Skip RAW (index 0), same as the random roll in _init() does - jamming
 	# "no element" is a no-op.
-	var count = EnergyPacket.SynergyType.size()
+	var count = EnergyPacket.CLASSIC_COUNT
 	target_synergy = 1 + (target_synergy % (count - 1))
 
 func get_weight() -> float:

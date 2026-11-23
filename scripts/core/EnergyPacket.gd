@@ -2,7 +2,7 @@ class_name EnergyPacket
 extends RefCounted
 
 enum SynergyType {
-	RAW, FIRE, ICE, LIGHTNING, VORTEX, POISON, EXPLOSION, KINETIC, PIERCE, VAMPIRIC
+	RAW, FIRE, ICE, LIGHTNING, VORTEX, POISON, EXPLOSION, KINETIC, PIERCE, VAMPIRIC, NUCLEAR
 }
 
 # These are project-defined design limits, not an engine constraint -
@@ -308,7 +308,10 @@ func _to_string() -> String:
 # five call sites kept hand-written copies of this table and three of them
 # had silently drifted onto DIFFERENT numberings, breaking the shield
 # rock-paper-scissors and the director's shield counter-doctrine.
-const SYNERGY_NAMES = ["RAW", "FIRE", "ICE", "LIGHTNING", "VORTEX", "POISON", "EXPLOSION", "KINETIC", "PIERCE", "VAMPIRIC"]
+# Synergies G itself plays with (ids 0..9). NUCLEAR (10) exists for Pixbots-3D;
+# G's cycling tiles and per-synergy arrays stay on the classic ten.
+const CLASSIC_COUNT = 10
+const SYNERGY_NAMES = ["RAW", "FIRE", "ICE", "LIGHTNING", "VORTEX", "POISON", "EXPLOSION", "KINETIC", "PIERCE", "VAMPIRIC", "NUCLEAR"]
 
 static func element_name(id: int) -> String:
 	if id >= 0 and id < SYNERGY_NAMES.size():
@@ -331,6 +334,7 @@ static func get_color_for_synergy(synergy: int) -> Color:
 		SynergyType.KINETIC: return Color(0.7, 0.7, 0.8) # Grey
 		SynergyType.PIERCE: return Color(0.9, 0.9, 1.0) # Bright Silver
 		SynergyType.VAMPIRIC: return Color(0.8, 0, 0.3) # Crimson
+		SynergyType.NUCLEAR: return Color(0.75, 1.0, 0.1) # Reactor yellow-green
 	return Color(1, 1, 1)
 
 static func get_color_blend(syn_dict: Dictionary) -> Color:

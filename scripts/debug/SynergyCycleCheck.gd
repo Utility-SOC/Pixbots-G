@@ -65,7 +65,7 @@ func _ready():
 	micro.cycle_face_output_backward(0)
 	var undone = micro.get_face_output(0) == start
 	micro.cycle_face_output_backward(0)
-	var wrapped = micro.get_face_output(0) == (start + EnergyPacket.SynergyType.size() - 1) % EnergyPacket.SynergyType.size()
+	var wrapped = micro.get_face_output(0) == (start + EnergyPacket.CLASSIC_COUNT - 1) % EnergyPacket.CLASSIC_COUNT
 	if not undone or not wrapped:
 		push_error("FAIL: Microcore face backward cycle broken (undone=%s wrapped=%s)" % [undone, wrapped])
 		failures += 1

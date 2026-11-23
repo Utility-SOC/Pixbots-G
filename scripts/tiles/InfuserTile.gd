@@ -38,7 +38,7 @@ func process_energy(packet: EnergyPacket, entry_direction: int, grid: Node = nul
 # RAW is part of the cycle now (the inert/default state you can return
 # to), so both directions are a plain wrap.
 func cycle_synergy():
-	secondary_synergy = (secondary_synergy + 1) % EnergyPacket.SynergyType.size()
+	secondary_synergy = (secondary_synergy + 1) % EnergyPacket.CLASSIC_COUNT
 
 func cycle_synergy_backward():
-	secondary_synergy = (secondary_synergy + EnergyPacket.SynergyType.size() - 1) % EnergyPacket.SynergyType.size()
+	secondary_synergy = (secondary_synergy + EnergyPacket.CLASSIC_COUNT - 1) % EnergyPacket.CLASSIC_COUNT

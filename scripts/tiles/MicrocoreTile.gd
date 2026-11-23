@@ -21,12 +21,12 @@ func get_face_output(direction: int) -> int:
 
 func cycle_face_output(direction: int):
 	var current = get_face_output(direction)
-	current = (current + 1) % EnergyPacket.SynergyType.size()
+	current = (current + 1) % EnergyPacket.CLASSIC_COUNT
 	face_outputs[direction] = current
 
 func cycle_face_output_backward(direction: int):
 	var current = get_face_output(direction)
-	current = (current + EnergyPacket.SynergyType.size() - 1) % EnergyPacket.SynergyType.size()
+	current = (current + EnergyPacket.CLASSIC_COUNT - 1) % EnergyPacket.CLASSIC_COUNT
 	face_outputs[direction] = current
 
 func generate_energy(grid: Node) -> Array[EnergyPacket]:
